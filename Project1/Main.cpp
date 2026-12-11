@@ -80,22 +80,203 @@ int main()
 
 	std::cout << "Я не придумал как сделать так чтобы все задачи работали вместе\n";
 	std::cout << "\t\tНадеюсь на понимание\n";
-
+	
+/*
+	// Массивы
 	// Задание первое
 
-/*	double dista, time;
+	const int size = 10;
+	int arr[size]{};
+
+	for (int i = 0; i < size; i++)
+	{
+		arr[i] = rand() % 10 + 1;
+	}
+
+	int maxVal = arr[0];
+	int minVal = arr[0];
+
+	for (int i = 1; i < size; i++)
+	{
+		if (arr[i] > maxVal)
+		{
+			maxVal = arr[i];
+		}
+		if (arr[i] < minVal)
+		{
+			minVal = arr[i];
+		}
+	}
+
+	std::cout << "Минимальный элемент: " << minVal << "\n";
+	std::cout << "Максимальный элемент: " << maxVal << "\n";
+
+
+	// Задание второе
+
+	const int size = 10;
+	int arr[size]{};
+	int minRange, maxRange, porog;
+
+	std::cout << "Введите нижнюю границу диапазона: ";
+	std::cin >> minRange;
+	std::cout << "Введите верхнюю границу диапазона: ";
+	std::cin >> maxRange;
+	std::cout << "Введите порог: ";
+	std::cin >> porog;
+
+	for (int i = 0; i < size; ++i)
+	{
+		arr[i] = minRange + rand() % (maxRange - minRange + 1);
+	}
+	int sum = 0;
+	for (int i = 0; i < size; ++i)
+	{
+		if (arr[i] < porog)
+		{
+			sum += arr[i];
+		}
+	}
+
+	std::cout << "Сумма элементов меньших " << porog << ": " << sum << "\n";
+
+
+	// Задание третье
+
+	const int months = 12;
+	double profit[months];
+
+	std::cout << "Введите прибыль фирмы за год \n";
+
+	for (int i = 0; i < months; i++)
+	{
+		std::cout << "Месяц " << (i + 1) << ": ";
+		std::cin >> profit[i];
+	}
+
+	int start, end;
+	std::cout << "\nВведите диапазон поиска (начальный и конечный месяц через пробел, например 3 6): \n";
+	std::cin >> start >> end;
+
+	if (start < 1 || start > 12 || end < 1 || end > 12 || start > end)
+	{
+		std::cout << "Ошибка некорректный диапазон!\n";
+		return 1;
+	}
+
+	double minVal = profit[start - 1];
+	double maxVal = profit[start - 1];
+
+	int minMonth = start - 1;
+	int maxMonth = start - 1;
+
+	for (int i = start; i < end; i++)
+	{
+		if (profit[i] < minVal)
+		{
+			minVal = profit[i];
+			minMonth = i;
+		}
+
+
+		if (profit[i] > maxVal)
+		{
+			maxVal = profit[i];
+			maxMonth = i;
+		}
+	}
+
+	std::cout << "Диапазон поиска: с " << start << " по " << end << " месяц \n";
+
+	std::cout << "Максимальная прибыль: " << maxVal << " (Месяц " << (maxMonth + 1) << ")\n";
+
+	std::cout << "Минимальная прибыль: " << minVal << " (Месяц " << (minMonth + 1) << ")\n";*/
+
+/*
+	// Циклы
+	// Задание первое
+
+	int number;
+	std::cout << "\nВведите шестизначное число: ";
+	std::cin >> number;
+	if (number < 100000 || number > 999999)
+	{
+		std::cout << "Ошибка, число не подходит\n";
+	}
+	else
+	{
+		int sum1 = (number / 100000) % 10 + (number / 10000) % 10 + (number / 1000) % 10;
+		int sum2 = (number / 100) % 10 + (number / 10) % 10 + number % 10;
+		if (sum1 == sum2)
+		{
+			std::cout << "Числ счастливое\n";
+		}
+		else
+		{
+			std::cout << "Число не счастливое\n";
+		}
+	}
+
+
+	// Задание второе 
+
+	int number;
+	std::cout << "\nВведите четырехзначное число: ";
+	std::cin >> number;
+
+	if (number < 1000 || number > 9999)
+	{
+		std::cout << "Ошибка, число не подходит\n";
+	}
+	else
+	{
+		int first = number / 1000;
+		int second = (number / 100) % 10;
+		int third = (number / 10) % 10;
+		int fourth = number % 10;
+
+		int resultNumber = second * 1000 + first * 100 + fourth * 10 + third;
+		std::cout << resultNumber << "\n";
+	}
+
+
+	// Задание третье
+
+	int number;
+	int maxNumber;
+
+	std::cout << "Введите 7 целых чисел через пробел: ";
+	std::cin >> maxNumber;
+
+	for (int i = 1; i < 7; ++i)
+	{
+		std::cin >> number;
+
+		if (number > maxNumber)
+		{
+			maxNumber = number;
+		}
+	}
+
+	std::cout << "Максимальное число: " << maxNumber << "\n";*/
+
+/*
+	// Условные конструкции
+	// Задание первое
+
+	double dista, time;
 	
 	std::cout << "Введите расстояние до аэропорта(в метрах): ";
 	std::cin >> dista;
 	std::cout << "Введите время за которые нужно доехать(в секундах): ";
 	std::cin >> time;
 	double speed = dista / time;
-	std::cout << "Надо ехать со скоростю: " << speed << " км/ч";*/
+	std::cout << "Надо ехать со скоростю: " << speed << " км/ч";
 
 
 	// Задание второе
 
-/*	int h1, m1, s1;
+	int h1, m1, s1;
 	int h2, m2, s2;
 	std::cout << "Введите время начала поездки часы: ";
 	std::cin >> h1;
@@ -119,12 +300,12 @@ int main()
 
 	int Cost = 2;
 	int TotalCost = DurationMin * Cost;
-	std::cout << "\nСтоимость поездки: " << TotalCost << " гривен\n";*/
+	std::cout << "\nСтоимость поездки: " << TotalCost << " гривен\n";
 
 
 	// Задание третье
 
-	/*double distance, gas100km;
+	double distance, gas100km;
 	double price1, price2, price3;
 
 	std::cout << "Введите расстояние поездки в км: ";
