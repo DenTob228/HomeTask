@@ -73,6 +73,134 @@ void SetArr(int name[], int lenght)
 	return one + Fak(one, two - 1);
 }*/
 
+/*
+// Функции
+// Задание первое 
+
+bool visokosniy(int year)
+{
+	if (year % 400 == 0)
+	{
+		return true;
+	}
+	else if (year % 100 == 0)
+	{
+		return false;
+	}
+	else if (year % 4 == 0)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+int daysInMonth(int month, int year)
+{
+	if (month == 2)
+	{
+		if (visokosniy(year))
+		{
+			return 29;
+		}
+		else
+		{
+			return 28;
+		}
+	}
+
+	if (month == 4 || month == 6 || month == 9 || month == 11)
+	{
+		return 30;
+	}
+
+	return 31;
+}
+
+int dateToDays(int day, int month, int year)
+{
+	int days = 0;
+
+	for (int i = 1; i < year; i++)
+	{
+		if (visokosniy(i))
+		{
+			days += 366;
+		}
+		else
+		{
+			days += 365;
+		}
+	}
+
+	for (int i = 1; i < month; i++)
+	{
+		days += daysInMonth(i, year);
+	}
+
+	days += day;
+
+	return days;
+}
+
+int raznica(int d1, int m1, int y1, int d2, int m2, int y2)
+{
+	int date1 = dateToDays(d1, m1, y1);
+	int date2 = dateToDays(d2, m2, y2);
+
+	if (date1 > date2)
+	{
+		return date1 - date2;
+	}
+	else
+	{
+		return date2 - date1;
+	}
+}
+
+
+// Задание второе
+
+double srednee(int a[], int n)
+{
+	int sum = 0;
+
+	for (int i = 0; i < n; i++)
+	{
+		sum += a[i];
+	}
+
+	return (double)sum / n;
+}
+
+
+// Задание третье
+
+void kolichestvo(int a[], int n, int& pol, int& otr, int& nul)
+{
+	pol = 0;
+	otr = 0;
+	nul = 0;
+
+	for (int i = 0; i < n; i++)
+	{
+		if (a[i] > 0)
+		{
+			pol++;
+		}
+		else if (a[i] < 0)
+		{
+			otr++;
+		}
+		else
+		{
+			nul++;
+		}
+	}
+}*/
+
 int main()
 {
 	SetConsoleCP(CP_UTF8);
@@ -80,7 +208,201 @@ int main()
 
 	std::cout << "Я не придумал как сделать так чтобы все задачи работали вместе\n";
 	std::cout << "\t\tНадеюсь на понимание\n";
-	
+
+
+
+
+/*
+	// Функции
+	// Задание первое 
+
+	int d1, m1, y1;
+	int d2, m2, y2;
+
+	std::cout << "Введите первую дату (день, месяц и год): ";
+	std::cin >> d1 >> m1 >> y1;
+
+	std::cout << "Введите вторую дату (день, месяц и год): ";
+	std::cin >> d2 >> m2 >> y2;
+
+	if (y1 < 1 || y2 < 1 ||
+		m1 < 1 || m1 > 12 ||
+		m2 < 1 || m2 > 12 ||
+		d1 < 1 || d1 > daysInMonth(m1, y1) ||
+		d2 < 1 || d2 > daysInMonth(m2, y2))
+	{
+		std::cout << "Неверная дата!\n";
+	}
+	else
+	{
+		std::cout << "Разница в днях: " << raznica(d1, m1, y1, d2, m2, y2) << "\n";
+	}
+
+
+	// Задание второе 
+
+	int n;
+
+	std::cout << "Введите кол-во элементов: ";
+	std::cin >> n;
+
+	if (n <= 0)
+	{
+		std::cout << "Ошибка неверное кол-во!\n";
+		return 0;
+	}
+	else
+	{
+		int a[100];
+
+		std::cout << "Введите элементы массива:" << std::endl;
+
+		for (int i = 0; i < n; i++)
+		{
+			std::cin >> a[i];
+		}
+
+		std::cout << "Среднее арифметическое: " << srednee(a, n) << "\n";
+	}
+
+
+	// Задание третье
+
+	int n;
+
+	std::cout << "Введите кол-во элементов: ";
+	std::cin >> n;
+
+	if (n <= 0)
+	{
+		std::cout << "Ошибка неверное кол-во!";
+		return 0;
+	}
+
+	int a[100];
+
+	std::cout << "Введите элементы массива:" << std::endl;
+
+	for (int i = 0; i < n; i++)
+	{
+		std::cin >> a[i];
+	}
+
+	int pol, otr, nul;
+
+	kolichestvo(a, n, pol, otr, nul);
+
+	std::cout << "Положительных элементов: " << pol << std::endl;
+	std::cout << "Отрицательных элементов: " << otr << std::endl;
+	std::cout << "Нулевых элементов: " << nul << std::endl;*/
+
+/*
+	// Практика массивов
+
+	int ves[2][3] = {{750, 1500, 2000}, {1000, 2000, 3000}};
+	int ves2[2][3] = {{1, 4, 7}, {2, 4, 6}};
+	int bak[2] = { 300, 1000 };
+
+	int nomer;
+	double AB, BC, toplivoAB, toplivoBC, gruz, ostatok, zapravka;
+	int litr = 0;
+
+	std::cout << "Введите номер самолёта 1 или 2: ";
+	std::cin >> nomer;
+	std::cout << "Введите расстояние от A до B: ";
+	std::cin >> AB;
+	std::cout << "Введите расстояние от B до C: ";
+	std::cin >> BC;
+	std::cout << "Введите вес груза: ";
+	std::cin >> gruz;
+
+	if (nomer < 1 || nomer > 2 || AB < 0 || BC < 0 || gruz < 0)
+	{
+		std::cout << "Ошибка неверные данные!\n";
+		return 0;
+	}
+	for (int i = 0; i < 3; i++)
+	{
+		if (gruz <= ves[nomer - 1][i])
+		{
+			litr = ves2[nomer - 1][i];
+			break;
+		}
+	}
+	if (litr == 0)
+	{
+		std::cout << "Самолёт не может поднять такой груз!\n";
+		return 0;
+	}
+
+	toplivoAB = AB * litr;
+	toplivoBC = BC * litr;
+
+	if (nomer == 1)
+	{
+		ostatok = bak[0] - toplivoAB;
+
+		if (ostatok < 0 || toplivoBC > bak[0])
+		{
+			std::cout << "Полет невозможен!\n";
+		}
+		else
+		{
+			zapravka = toplivoBC - ostatok;
+
+			if (zapravka < 0)
+			{
+				zapravka = 0;
+			}
+
+			std::cout << "Нужно заправить: " << zapravka << " литров\n";
+		}
+	}
+	else
+	{
+		double dopBak = 100;
+		double osnovBak = bak[1];
+
+		if (toplivoAB > dopBak + osnovBak)
+		{
+			std::cout << "Полет до B невозможен!\n";
+			return 0;
+		}
+
+		
+		double ostatokDop = dopBak - toplivoAB;
+
+		if (ostatokDop < 0)
+		{
+			ostatokDop = 0;
+		}
+
+		double potracheno = toplivoAB - dopBak;
+
+		if (potracheno < 0)
+		{
+			potracheno = 0;
+		}
+
+		double ostatokOsnov = osnovBak - potracheno;
+
+		if (toplivoBC > ostatokDop + osnovBak)
+		{
+			std::cout << "Полет до C невозможен!\n";
+		}
+		else
+		{
+			zapravka = toplivoBC - ostatokDop - ostatokOsnov;
+
+			if (zapravka < 0)
+			{
+				zapravka = 0;
+			}
+
+			std::cout << "Нужно заправить: " << zapravka << " литров\n";
+		}
+	}*/
+
 /*
 	// Массивы
 	// Задание первое
