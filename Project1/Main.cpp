@@ -1,5 +1,11 @@
 #include <iostream>
 #include <Windows.h>
+#include <cstdlib>
+#include <cctype>
+#include <sstream>
+#include <io.h>
+#include <fcntl.h>
+#include <string>
 
 /*void PrintHello()
 {
@@ -21,9 +27,9 @@ void PrintNum(int number)
 int Sum(int one, int two)
 {
 	return 1123;
-}*/
+}
 
-/*double Plus(double a, double b )
+double Plus(double a, double b )
 {
 	return a + b;
 }
@@ -38,18 +44,18 @@ double Ymnojenie(double a, double b)
 double Delite(double a, double b)
 {
 	return a / b;
-}*/
+}
 
-/*double Mypow(double first, double second, int choose)
+double Mypow(double first, double second, int choose)
 {
 	for (int i = 0; i < second; i++)
 	{
 		choose *= first;
 	}
 	return choose;
-}*/
+}
 
-/*void PrintArr(int name[], int lenght)
+void PrintArr(int name[], int lenght)
 {
 	for (int i = 0; i < lenght; i++)
 	{
@@ -62,9 +68,9 @@ void SetArr(int name[], int lenght)
 	{
 		name[i] = rand() % 6;
 	}
-}*/
+}
 
-/*int Fak(int one, int two)
+int Fak(int one, int two)
 {
 	if (two == 0)
 	{
@@ -73,7 +79,7 @@ void SetArr(int name[], int lenght)
 	return one + Fak(one, two - 1);
 }*/
 
-/*
+
 // Функции
 // Задание первое 
 
@@ -199,461 +205,682 @@ void kolichestvo(int a[], int n, int& pol, int& otr, int& nul)
 			nul++;
 		}
 	}
+}
+
+/*
+// Практика строк
+// Задание 4 
+
+bool FindWord(const std::wstring& proposal, const std::wstring& word)
+{
+	std::wstring currentWord = L"";
+	for (wchar_t i : proposal)
+	{
+		if (iswalnum(i))
+		{
+			currentWord += i;
+		}
+		else
+		{
+			if (!currentWord.empty())
+			{
+				if (currentWord == word)
+				{
+					return true;
+				}
+				currentWord = L"";
+			}
+		}
+	}
+	if (!currentWord.empty() && currentWord == word)
+	{
+		return true;
+	}
+	return false;
+}
+
+// Задание 5
+
+bool FindWordIgnoreCase(const std::wstring& proposal, const std::wstring& word)
+{
+	std::wstring proposalLower = proposal;
+	std::wstring wordLower = word;
+
+	for (wchar_t& i : proposalLower)
+	{
+		i = towlower(i);
+	}
+	for (wchar_t& i : wordLower)
+	{
+		i = towlower(i);
+	}
+	return FindWord(proposalLower, wordLower);
 }*/
 
 int main()
 {
 	SetConsoleCP(CP_UTF8);
 	SetConsoleOutputCP(CP_UTF8);
+	int choose;
 
-	std::cout << "Я не придумал как сделать так чтобы все задачи работали вместе\n";
-	std::cout << "\t\tНадеюсь на понимание\n";
-
-
-
-
-/*
+	std::cout << "Выберите тему для проверки\n";
+	std::cout << "1 - Функции\n";
+	std::cout << "2 - Массивы\n";
+	std::cout << "3 - Практика массивов\n";
+	std::cout << "4 - Циклы\n";
+	std::cout << "5 - Условные конструкции\n";
+	std::cout << "Ввод: ";
+	std::cin >> choose;
+	if (choose == 1)
+	{
 	// Функции
-	// Задание первое 
+		system("cls");
+		std::cout << "Выберите задание из этой темы\n";
+		std::cout << "1 - Задание первое\n";
+		std::cout << "2 - Задание первое\n";
+		std::cout << "3 - Задание первое\n";
+		std::cout << "Ввод: ";
+		std::cin >> choose;
 
-	int d1, m1, y1;
-	int d2, m2, y2;
-
-	std::cout << "Введите первую дату (день, месяц и год): ";
-	std::cin >> d1 >> m1 >> y1;
-
-	std::cout << "Введите вторую дату (день, месяц и год): ";
-	std::cin >> d2 >> m2 >> y2;
-
-	if (y1 < 1 || y2 < 1 ||
-		m1 < 1 || m1 > 12 ||
-		m2 < 1 || m2 > 12 ||
-		d1 < 1 || d1 > daysInMonth(m1, y1) ||
-		d2 < 1 || d2 > daysInMonth(m2, y2))
-	{
-		std::cout << "Неверная дата!\n";
-	}
-	else
-	{
-		std::cout << "Разница в днях: " << raznica(d1, m1, y1, d2, m2, y2) << "\n";
-	}
-
-
-	// Задание второе 
-
-	int n;
-
-	std::cout << "Введите кол-во элементов: ";
-	std::cin >> n;
-
-	if (n <= 0)
-	{
-		std::cout << "Ошибка неверное кол-во!\n";
-		return 0;
-	}
-	else
-	{
-		int a[100];
-
-		std::cout << "Введите элементы массива:" << std::endl;
-
-		for (int i = 0; i < n; i++)
+		if (choose == 1)
 		{
-			std::cin >> a[i];
+			system("cls");
+			// Задание первое 
+			int d1, m1, y1;
+			int d2, m2, y2;
+
+			std::cout << "Введите первую дату (день, месяц и год): ";
+			std::cin >> d1 >> m1 >> y1;
+
+			std::cout << "Введите вторую дату (день, месяц и год): ";
+			std::cin >> d2 >> m2 >> y2;
+
+			if (y1 < 1 || y2 < 1 ||
+				m1 < 1 || m1 > 12 ||
+				m2 < 1 || m2 > 12 ||
+				d1 < 1 || d1 > daysInMonth(m1, y1) ||
+				d2 < 1 || d2 > daysInMonth(m2, y2))
+			{
+				std::cout << "Неверная дата!\n";
+			}
+			else
+			{
+				std::cout << "Разница в днях: " << raznica(d1, m1, y1, d2, m2, y2) << "\n";
+			}
+
 		}
-
-		std::cout << "Среднее арифметическое: " << srednee(a, n) << "\n";
-	}
-
-
-	// Задание третье
-
-	int n;
-
-	std::cout << "Введите кол-во элементов: ";
-	std::cin >> n;
-
-	if (n <= 0)
-	{
-		std::cout << "Ошибка неверное кол-во!";
-		return 0;
-	}
-
-	int a[100];
-
-	std::cout << "Введите элементы массива:" << std::endl;
-
-	for (int i = 0; i < n; i++)
-	{
-		std::cin >> a[i];
-	}
-
-	int pol, otr, nul;
-
-	kolichestvo(a, n, pol, otr, nul);
-
-	std::cout << "Положительных элементов: " << pol << std::endl;
-	std::cout << "Отрицательных элементов: " << otr << std::endl;
-	std::cout << "Нулевых элементов: " << nul << std::endl;*/
-
-/*
-	// Практика массивов
-
-	int ves[2][3] = {{750, 1500, 2000}, {1000, 2000, 3000}};
-	int ves2[2][3] = {{1, 4, 7}, {2, 4, 6}};
-	int bak[2] = { 300, 1000 };
-
-	int nomer;
-	double AB, BC, toplivoAB, toplivoBC, gruz, ostatok, zapravka;
-	int litr = 0;
-
-	std::cout << "Введите номер самолёта 1 или 2: ";
-	std::cin >> nomer;
-	std::cout << "Введите расстояние от A до B: ";
-	std::cin >> AB;
-	std::cout << "Введите расстояние от B до C: ";
-	std::cin >> BC;
-	std::cout << "Введите вес груза: ";
-	std::cin >> gruz;
-
-	if (nomer < 1 || nomer > 2 || AB < 0 || BC < 0 || gruz < 0)
-	{
-		std::cout << "Ошибка неверные данные!\n";
-		return 0;
-	}
-	for (int i = 0; i < 3; i++)
-	{
-		if (gruz <= ves[nomer - 1][i])
+		else if (choose == 2)
 		{
-			litr = ves2[nomer - 1][i];
-			break;
+			system("cls");
+			// Задание второе 
+
+			int n;
+
+			std::cout << "Введите кол-во элементов: ";
+			std::cin >> n;
+
+			if (n <= 0)
+			{
+				std::cout << "Ошибка неверное кол-во!\n";
+				return 0;
+			}
+			else
+			{
+				int a[100];
+
+				std::cout << "Введите элементы массива:" << std::endl;
+
+				for (int i = 0; i < n; i++)
+				{
+					std::cin >> a[i];
+				}
+
+				std::cout << "Среднее арифметическое: " << srednee(a, n) << "\n";
+			}
+
 		}
-	}
-	if (litr == 0)
-	{
-		std::cout << "Самолёт не может поднять такой груз!\n";
-		return 0;
-	}
-
-	toplivoAB = AB * litr;
-	toplivoBC = BC * litr;
-
-	if (nomer == 1)
-	{
-		ostatok = bak[0] - toplivoAB;
-
-		if (ostatok < 0 || toplivoBC > bak[0])
+		else if (choose == 3)
 		{
-			std::cout << "Полет невозможен!\n";
+			system("cls");
+			// Задание третье
+
+			int n;
+
+			std::cout << "Введите кол-во элементов: ";
+			std::cin >> n;
+
+			if (n <= 0)
+			{
+				std::cout << "Ошибка неверное кол-во!";
+				return 0;
+			}
+
+			int a[100];
+
+			std::cout << "Введите элементы массива:" << std::endl;
+
+			for (int i = 0; i < n; i++)
+			{
+				std::cin >> a[i];
+			}
+
+			int pol, otr, nul;
+
+			kolichestvo(a, n, pol, otr, nul);
+
+			std::cout << "Положительных элементов: " << pol << std::endl;
+			std::cout << "Отрицательных элементов: " << otr << std::endl;
+			std::cout << "Нулевых элементов: " << nul << std::endl;
 		}
 		else
 		{
-			zapravka = toplivoBC - ostatok;
+			std::cout << "Ошибка!";
+		}
+	}
+	else if (choose == 2)
+	{
+	// Массивы
+		system("cls");
+		std::cout << "Выберите задание из этой темы\n";
+		std::cout << "1 - Задание первое\n";
+		std::cout << "2 - Задание первое\n";
+		std::cout << "3 - Задание первое\n";
+		std::cout << "Ввод: ";
+		std::cin >> choose;
 
-			if (zapravka < 0)
+	if (choose == 1)
+	{
+		system("cls");
+		// Задание первое
+
+		const int size = 10;
+		int arr[size]{};
+
+		for (int i = 0; i < size; i++)
+		{
+			arr[i] = rand() % 10 + 1;
+		}
+
+		int maxVal = arr[0];
+		int minVal = arr[0];
+
+		for (int i = 1; i < size; i++)
+		{
+			if (arr[i] > maxVal)
 			{
-				zapravka = 0;
+				maxVal = arr[i];
+			}
+			if (arr[i] < minVal)
+			{
+				minVal = arr[i];
+			}
+		}
+
+		std::cout << "Минимальный элемент: " << minVal << "\n";
+		std::cout << "Максимальный элемент: " << maxVal << "\n";
+
+	}
+	else if (choose == 2)
+	{
+		system("cls");
+		
+		// Задание второе
+
+		const int size = 10;
+		int arr[size]{};
+		int minRange, maxRange, porog;
+
+		std::cout << "Введите нижнюю границу диапазона: ";
+		std::cin >> minRange;
+		std::cout << "Введите верхнюю границу диапазона: ";
+		std::cin >> maxRange;
+		std::cout << "Введите порог: ";
+		std::cin >> porog;
+
+		for (int i = 0; i < size; ++i)
+		{
+			arr[i] = minRange + rand() % (maxRange - minRange + 1);
+		}
+		int sum = 0;
+		for (int i = 0; i < size; ++i)
+		{
+			if (arr[i] < porog)
+			{
+				sum += arr[i];
+			}
+		}
+
+		std::cout << "Сумма элементов меньших " << porog << ": " << sum << "\n";
+
+	}
+	else if (choose == 3)
+	{
+		system("cls");
+		// Задание третье
+
+		const int months = 12;
+		double profit[months];
+
+		std::cout << "Введите прибыль фирмы за год \n";
+
+		for (int i = 0; i < months; i++)
+		{
+			std::cout << "Месяц " << (i + 1) << ": ";
+			std::cin >> profit[i];
+		}
+
+		int start, end;
+		std::cout << "\nВведите диапазон поиска (начальный и конечный месяц через пробел, например 3 6): \n";
+		std::cin >> start >> end;
+
+		if (start < 1 || start > 12 || end < 1 || end > 12 || start > end)
+		{
+			std::cout << "Ошибка некорректный диапазон!\n";
+			return 1;
+		}
+
+		double minVal = profit[start - 1];
+		double maxVal = profit[start - 1];
+
+		int minMonth = start - 1;
+		int maxMonth = start - 1;
+
+		for (int i = start; i < end; i++)
+		{
+			if (profit[i] < minVal)
+			{
+				minVal = profit[i];
+				minMonth = i;
 			}
 
-			std::cout << "Нужно заправить: " << zapravka << " литров\n";
+
+			if (profit[i] > maxVal)
+			{
+				maxVal = profit[i];
+				maxMonth = i;
+			}
 		}
+
+		std::cout << "Диапазон поиска: с " << start << " по " << end << " месяц \n";
+
+		std::cout << "Максимальная прибыль: " << maxVal << " (Месяц " << (maxMonth + 1) << ")\n";
+
+		std::cout << "Минимальная прибыль: " << minVal << " (Месяц " << (minMonth + 1) << ")\n";
 	}
 	else
 	{
-		double dopBak = 100;
-		double osnovBak = bak[1];
+		std::cout << "Ошибка!";
+	}
 
-		if (toplivoAB > dopBak + osnovBak)
+	}
+	else if (choose == 3)
+	{
+		// Практика массивов
+		system("cls");
+		int ves[2][3] = { {750, 1500, 2000}, {1000, 2000, 3000} };
+		int ves2[2][3] = { {1, 4, 7}, {2, 4, 6} };
+		int bak[2] = { 300, 1000 };
+
+		int nomer;
+		double AB, BC, toplivoAB, toplivoBC, gruz, ostatok, zapravka;
+		int litr = 0;
+
+		std::cout << "Введите номер самолёта 1 или 2: ";
+		std::cin >> nomer;
+		std::cout << "Введите расстояние от A до B: ";
+		std::cin >> AB;
+		std::cout << "Введите расстояние от B до C: ";
+		std::cin >> BC;
+		std::cout << "Введите вес груза: ";
+		std::cin >> gruz;
+
+		if (nomer < 1 || nomer > 2 || AB < 0 || BC < 0 || gruz < 0)
 		{
-			std::cout << "Полет до B невозможен!\n";
+			std::cout << "Ошибка неверные данные!\n";
+			return 0;
+		}
+		for (int i = 0; i < 3; i++)
+		{
+			if (gruz <= ves[nomer - 1][i])
+			{
+				litr = ves2[nomer - 1][i];
+				break;
+			}
+		}
+		if (litr == 0)
+		{
+			std::cout << "Самолёт не может поднять такой груз!\n";
 			return 0;
 		}
 
-		
-		double ostatokDop = dopBak - toplivoAB;
+		toplivoAB = AB * litr;
+		toplivoBC = BC * litr;
 
-		if (ostatokDop < 0)
+		if (nomer == 1)
 		{
-			ostatokDop = 0;
-		}
+			ostatok = bak[0] - toplivoAB;
 
-		double potracheno = toplivoAB - dopBak;
+			if (ostatok < 0 || toplivoBC > bak[0])
+			{
+				std::cout << "Полет невозможен!\n";
+			}
+			else
+			{
+				zapravka = toplivoBC - ostatok;
 
-		if (potracheno < 0)
-		{
-			potracheno = 0;
-		}
+				if (zapravka < 0)
+				{
+					zapravka = 0;
+				}
 
-		double ostatokOsnov = osnovBak - potracheno;
-
-		if (toplivoBC > ostatokDop + osnovBak)
-		{
-			std::cout << "Полет до C невозможен!\n";
+				std::cout << "Нужно заправить: " << zapravka << " литров\n";
+			}
 		}
 		else
 		{
-			zapravka = toplivoBC - ostatokDop - ostatokOsnov;
+			double dopBak = 100;
+			double osnovBak = bak[1];
 
-			if (zapravka < 0)
+			if (toplivoAB > dopBak + osnovBak)
 			{
-				zapravka = 0;
+				std::cout << "Полет до B невозможен!\n";
+				return 0;
 			}
 
-			std::cout << "Нужно заправить: " << zapravka << " литров\n";
-		}
-	}*/
 
-/*
-	// Массивы
-	// Задание первое
+			double ostatokDop = dopBak - toplivoAB;
 
-	const int size = 10;
-	int arr[size]{};
+			if (ostatokDop < 0)
+			{
+				ostatokDop = 0;
+			}
 
-	for (int i = 0; i < size; i++)
-	{
-		arr[i] = rand() % 10 + 1;
-	}
+			double potracheno = toplivoAB - dopBak;
 
-	int maxVal = arr[0];
-	int minVal = arr[0];
+			if (potracheno < 0)
+			{
+				potracheno = 0;
+			}
 
-	for (int i = 1; i < size; i++)
-	{
-		if (arr[i] > maxVal)
-		{
-			maxVal = arr[i];
-		}
-		if (arr[i] < minVal)
-		{
-			minVal = arr[i];
-		}
-	}
+			double ostatokOsnov = osnovBak - potracheno;
 
-	std::cout << "Минимальный элемент: " << minVal << "\n";
-	std::cout << "Максимальный элемент: " << maxVal << "\n";
+			if (toplivoBC > ostatokDop + osnovBak)
+			{
+				std::cout << "Полет до C невозможен!\n";
+			}
+			else
+			{
+				zapravka = toplivoBC - ostatokDop - ostatokOsnov;
 
+				if (zapravka < 0)
+				{
+					zapravka = 0;
+				}
 
-	// Задание второе
-
-	const int size = 10;
-	int arr[size]{};
-	int minRange, maxRange, porog;
-
-	std::cout << "Введите нижнюю границу диапазона: ";
-	std::cin >> minRange;
-	std::cout << "Введите верхнюю границу диапазона: ";
-	std::cin >> maxRange;
-	std::cout << "Введите порог: ";
-	std::cin >> porog;
-
-	for (int i = 0; i < size; ++i)
-	{
-		arr[i] = minRange + rand() % (maxRange - minRange + 1);
-	}
-	int sum = 0;
-	for (int i = 0; i < size; ++i)
-	{
-		if (arr[i] < porog)
-		{
-			sum += arr[i];
+				std::cout << "Нужно заправить: " << zapravka << " литров\n";
+			}
 		}
 	}
-
-	std::cout << "Сумма элементов меньших " << porog << ": " << sum << "\n";
-
-
-	// Задание третье
-
-	const int months = 12;
-	double profit[months];
-
-	std::cout << "Введите прибыль фирмы за год \n";
-
-	for (int i = 0; i < months; i++)
+	else if (choose == 4)
 	{
-		std::cout << "Месяц " << (i + 1) << ": ";
-		std::cin >> profit[i];
-	}
+		// Циклы
+		system("cls");
+		std::cout << "Выберите задание из этой темы\n";
+		std::cout << "1 - Задание первое\n";
+		std::cout << "2 - Задание первое\n";
+		std::cout << "3 - Задание первое\n";
+		std::cout << "Ввод: ";
+		std::cin >> choose;
 
-	int start, end;
-	std::cout << "\nВведите диапазон поиска (начальный и конечный месяц через пробел, например 3 6): \n";
-	std::cin >> start >> end;
-
-	if (start < 1 || start > 12 || end < 1 || end > 12 || start > end)
-	{
-		std::cout << "Ошибка некорректный диапазон!\n";
-		return 1;
-	}
-
-	double minVal = profit[start - 1];
-	double maxVal = profit[start - 1];
-
-	int minMonth = start - 1;
-	int maxMonth = start - 1;
-
-	for (int i = start; i < end; i++)
-	{
-		if (profit[i] < minVal)
+		if (choose == 1)
 		{
-			minVal = profit[i];
-			minMonth = i;
+			system("cls");
+			// Задание первое
+
+			int number;
+			std::cout << "\nВведите шестизначное число: ";
+			std::cin >> number;
+			if (number < 100000 || number > 999999)
+			{
+				std::cout << "Ошибка, число не подходит\n";
+			}
+			else
+			{
+				int sum1 = (number / 100000) % 10 + (number / 10000) % 10 + (number / 1000) % 10;
+				int sum2 = (number / 100) % 10 + (number / 10) % 10 + number % 10;
+				if (sum1 == sum2)
+				{
+					std::cout << "Числ счастливое\n";
+				}
+				else
+				{
+					std::cout << "Число не счастливое\n";
+				}
+			}
+
 		}
-
-
-		if (profit[i] > maxVal)
+		else if (choose == 2)
 		{
-			maxVal = profit[i];
-			maxMonth = i;
+			system("cls");
+			// Задание второе 
+
+			int number;
+			std::cout << "\nВведите четырехзначное число: ";
+			std::cin >> number;
+
+			if (number < 1000 || number > 9999)
+			{
+				std::cout << "Ошибка, число не подходит\n";
+			}
+			else
+			{
+				int first = number / 1000;
+				int second = (number / 100) % 10;
+				int third = (number / 10) % 10;
+				int fourth = number % 10;
+
+				int resultNumber = second * 1000 + first * 100 + fourth * 10 + third;
+				std::cout << resultNumber << "\n";
+			}
 		}
-	}
-
-	std::cout << "Диапазон поиска: с " << start << " по " << end << " месяц \n";
-
-	std::cout << "Максимальная прибыль: " << maxVal << " (Месяц " << (maxMonth + 1) << ")\n";
-
-	std::cout << "Минимальная прибыль: " << minVal << " (Месяц " << (minMonth + 1) << ")\n";*/
-
-/*
-	// Циклы
-	// Задание первое
-
-	int number;
-	std::cout << "\nВведите шестизначное число: ";
-	std::cin >> number;
-	if (number < 100000 || number > 999999)
-	{
-		std::cout << "Ошибка, число не подходит\n";
-	}
-	else
-	{
-		int sum1 = (number / 100000) % 10 + (number / 10000) % 10 + (number / 1000) % 10;
-		int sum2 = (number / 100) % 10 + (number / 10) % 10 + number % 10;
-		if (sum1 == sum2)
+		else if (choose == 3)
 		{
-			std::cout << "Числ счастливое\n";
+			system("cls");
+			// Задание третье
+
+			int number;
+			int maxNumber;
+
+			std::cout << "Введите 7 целых чисел через пробел: ";
+			std::cin >> maxNumber;
+
+			for (int i = 1; i < 7; ++i)
+			{
+				std::cin >> number;
+
+				if (number > maxNumber)
+				{
+					maxNumber = number;
+				}
+			}
+
+			std::cout << "Максимальное число: " << maxNumber << "\n";
 		}
 		else
 		{
-			std::cout << "Число не счастливое\n";
+			std::cout << "Ошибка!";
 		}
+
 	}
-
-
-	// Задание второе 
-
-	int number;
-	std::cout << "\nВведите четырехзначное число: ";
-	std::cin >> number;
-
-	if (number < 1000 || number > 9999)
+	else if (choose == 5)
 	{
-		std::cout << "Ошибка, число не подходит\n";
+		// Условные конструкции
+		system("cls");
+		std::cout << "Выберите задание из этой темы\n";
+		std::cout << "1 - Задание первое\n";
+		std::cout << "2 - Задание первое\n";
+		std::cout << "3 - Задание первое\n";
+		std::cout << "Ввод: ";
+		std::cin >> choose;
+
+		if (choose == 1)
+		{
+			system("cls");
+			// Задание первое
+
+			double dista, time;
+
+			std::cout << "Введите расстояние до аэропорта(в метрах): ";
+			std::cin >> dista;
+			std::cout << "Введите время за которые нужно доехать(в секундах): ";
+			std::cin >> time;
+			double speed = dista / time;
+			std::cout << "Надо ехать со скоростю: " << speed << " км/ч";
+
+		}
+		else if (choose == 2)
+		{
+			system("cls");
+			// Задание второе
+
+			int h1, m1, s1;
+			int h2, m2, s2;
+			std::cout << "Введите время начала поездки часы: ";
+			std::cin >> h1;
+			std::cout << "Введите время начала поездки минуты: ";
+			std::cin >> m1;
+			std::cout << "Введите время начала поездки секунды: ";
+			std::cin >> s1;
+
+			std::cout << "\nВведите время окончания поездки часы: ";
+			std::cin >> h2;
+			std::cout << "Введите время окончания поездки минуты: ";
+			std::cin >> m2;
+			std::cout << "Введите время окончания поездки секунды: ";
+			std::cin >> s2;
+
+
+			int StartSeconds = h1 * 3600 + m1 * 60 + s1;
+			int EndSeconds = h2 * 3600 + m2 * 60 + s2;
+			int DurationSec = EndSeconds - StartSeconds;
+			int DurationMin = DurationSec / 60;
+
+			int Cost = 2;
+			int TotalCost = DurationMin * Cost;
+			std::cout << "\nСтоимость поездки: " << TotalCost << " гривен\n";
+		}
+		else if (choose == 3)
+		{
+			system("cls");
+			// Задание третье
+
+			double distance, gas100km;
+			double price1, price2, price3;
+
+			std::cout << "Введите расстояние поездки в км: ";
+			std::cin >> distance;
+			std::cout << "Введите расход бенза на 100 км в литрах: ";
+			std::cin >> gas100km;
+			std::cout << "Введите стоимость первого вида бенза (за литр): ";
+			std::cin >> price1;
+			std::cout << "Введите стоимость второго вида бенза (за литр): ";
+			std::cin >> price2;
+			std::cout << "Введите стоимость третьего вида бенза (за литр): ";
+			std::cin >> price3;
+
+			double fulldistance = distance * (gas100km / 100);
+			double cost1 = fulldistance * price1;
+			double cost2 = fulldistance * price2;
+			double cost3 = fulldistance * price3;
+
+			std::cout << "\n\tСравнительная таблица стоимости поездки\n";
+			std::cout << "\t   Вид бенза" << "\t  Стоимость поездки";
+			std::cout << "\n\t    Бенз 1: " << "\t\t" << cost1;
+			std::cout << "\n\t    Бенз 2: " << "\t\t" << cost2;
+			std::cout << "\n\t    Бенз 3: " << "\t\t" << cost3 << "\n";
+		}
+		else
+		{
+			std::cout << "Ошибка!";
+		}
+
 	}
 	else
 	{
-		int first = number / 1000;
-		int second = (number / 100) % 10;
-		int third = (number / 10) % 10;
-		int fourth = number % 10;
-
-		int resultNumber = second * 1000 + first * 100 + fourth * 10 + third;
-		std::cout << resultNumber << "\n";
+		std::cout << "Ошибка!\n";
 	}
-
-
-	// Задание третье
-
-	int number;
-	int maxNumber;
-
-	std::cout << "Введите 7 целых чисел через пробел: ";
-	std::cin >> maxNumber;
-
-	for (int i = 1; i < 7; ++i)
-	{
-		std::cin >> number;
-
-		if (number > maxNumber)
-		{
-			maxNumber = number;
-		}
-	}
-
-	std::cout << "Максимальное число: " << maxNumber << "\n";*/
-
-/*
-	// Условные конструкции
-	// Задание первое
-
-	double dista, time;
-	
-	std::cout << "Введите расстояние до аэропорта(в метрах): ";
-	std::cin >> dista;
-	std::cout << "Введите время за которые нужно доехать(в секундах): ";
-	std::cin >> time;
-	double speed = dista / time;
-	std::cout << "Надо ехать со скоростю: " << speed << " км/ч";
-
-
-	// Задание второе
-
-	int h1, m1, s1;
-	int h2, m2, s2;
-	std::cout << "Введите время начала поездки часы: ";
-	std::cin >> h1;
-	std::cout << "Введите время начала поездки минуты: ";
-	std::cin >> m1;
-	std::cout << "Введите время начала поездки секунды: ";
-	std::cin >> s1;
-	
-	std::cout << "\nВведите время окончания поездки часы: ";
-	std::cin >> h2;
-	std::cout << "Введите время окончания поездки минуты: ";
-	std::cin >> m2;
-	std::cout << "Введите время окончания поездки секунды: ";
-	std::cin >> s2;
-
-	
-	int StartSeconds = h1 * 3600 + m1 * 60 + s1;
-	int EndSeconds = h2 * 3600 + m2 * 60 + s2;
-	int DurationSec = EndSeconds - StartSeconds;
-	int DurationMin = DurationSec / 60;
-
-	int Cost = 2;
-	int TotalCost = DurationMin * Cost;
-	std::cout << "\nСтоимость поездки: " << TotalCost << " гривен\n";
-
-
-	// Задание третье
-
-	double distance, gas100km;
-	double price1, price2, price3;
-
-	std::cout << "Введите расстояние поездки в км: ";
-	std::cin >> distance;
-	std::cout << "Введите расход бенза на 100 км в литрах: ";
-	std::cin >> gas100km;
-	std::cout << "Введите стоимость первого вида бенза (за литр): ";
-	std::cin >> price1;
-	std::cout << "Введите стоимость второго вида бенза (за литр): ";
-	std::cin >> price2;
-	std::cout << "Введите стоимость третьего вида бенза (за литр): ";
-	std::cin >> price3;
-
-	double fulldistance = distance * (gas100km / 100);
-	double cost1 = fulldistance * price1;
-	double cost2 = fulldistance * price2;
-	double cost3 = fulldistance * price3;
-
-	std::cout << "\n\tСравнительная таблица стоимости поездки\n";
-	std::cout << "\t   Вид бенза" << "\t  Стоимость поездки";
-	std::cout << "\n\t    Бенз 1: " << "\t\t" << cost1;
-	std::cout << "\n\t    Бенз 2: " << "\t\t" << cost2;
-	std::cout << "\n\t    Бенз 3: " << "\t\t" << cost3 << "\n";*/
 
 	return 0;
 }
+
+/*
+	// Практика строк
+
+	std::wstring proposal;
+	std::wcout << L"Введите предложение: ";
+	std::getline(std::wcin, proposal);
+
+	// Задание 1
+	std::wstring result;
+	bool NewWord = true;
+	for (wchar_t i : proposal)
+	{
+		if (iswalpha(i))
+		{
+			if (NewWord)
+			{
+				result += towupper(i);
+				NewWord = false;
+			}
+			else
+			{
+				result += towlower(i);
+			}
+		}
+		else
+		{
+			result += i;
+			NewWord = true;
+		}
+	}
+
+	// Задание 2
+	if (proposal.empty())
+	{
+		std::wcout << L"Строка пустая";
+		return 0;
+	}
+
+	// Задание 3
+	if (result.back() != '.')
+	{
+		result += '.';
+	}
+	std::wcout << L"Строка с изменениями: " << result;
+
+	std::wstring searchWord;
+	std::wcout << L"\nВведите слово для поиска: ";
+	std::wcin >> searchWord;
+
+	// Задание 4
+	if (FindWord(result, searchWord))
+	{
+		std::wcout << L"Слово найдено (с учётом регистра).\n";
+	}
+	else
+	{
+		std::wcout << L"Слово не найдено (с учётом регистра).\n";
+	}
+
+	// Задание 5
+	if (FindWordIgnoreCase(result, searchWord))
+	{
+		std::wcout << L"Слово найдено (без учёта регистра).\n";
+	}
+	else
+	{
+		std::wcout << L"Слово не найдено (без учёта регистра).\n";
+	}*/
 
 /*	SetConsoleCP(CP_UTF8);
 	SetConsoleOutputCP(CP_UTF8);
