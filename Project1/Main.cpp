@@ -207,6 +207,170 @@ void kolichestvo(int a[], int n, int& pol, int& otr, int& nul)
 	}
 }
 
+
+// Динамические массивы
+// Первое
+void allocateMemory(int*& ptr, int size)
+{
+	ptr = new int[size];
+}
+
+// Второе
+void fillArray(int* ptr, int size)
+{
+	for (int i = 0; i < size; i++)
+	{
+		ptr[i] = rand() % 100;
+	}
+}
+
+// Третье
+void printArray(int* ptr, int size)
+{
+	for (int i = 0; i < size; i++)
+	{
+		std::cout << ptr[i] << " ";
+	}
+
+	std::cout << std::endl;
+}
+
+// Четвёртое
+void deleteArray(int*& ptr, int& size)
+{
+	delete[] ptr;
+	ptr = nullptr;
+	size = 0;
+}
+
+// Пятое
+void addElement(int*& ptr, int& size, int element)
+{
+	int* newPtr = new int[size + 1];
+
+	for (int i = 0; i < size; i++)
+	{
+		newPtr[i] = ptr[i];
+	}
+
+	newPtr[size] = element;
+
+	delete[] ptr;
+
+	ptr = newPtr;
+	size++;
+}
+
+// Шестое
+void insertElement(int*& ptr, int& size, int element, int index)
+{
+	if (index < 0 || index > size)
+	{
+		std::cout << "Неправильный индекс!" << std::endl;
+		return;
+	}
+
+	int* newPtr = new int[size + 1];
+
+	for (int i = 0; i < index; i++)
+	{
+		newPtr[i] = ptr[i];
+	}
+
+	newPtr[index] = element;
+
+	for (int i = index; i < size; i++)
+	{
+		newPtr[i + 1] = ptr[i];
+	}
+
+	delete[] ptr;
+
+	ptr = newPtr;
+	size++;
+}
+
+// Седьмое
+void deleteElement(int*& ptr, int& size, int index)
+{
+	if (index < 0 || index >= size)
+	{
+		std::cout << "Неправильный индекс!" << std::endl;
+		return;
+	}
+
+	if (size == 1)
+	{
+		delete[] ptr;
+		ptr = nullptr;
+		size = 0;
+		return;
+	}
+
+	int* newPtr = new int[size - 1];
+
+	for (int i = 0; i < index; i++)
+	{
+		newPtr[i] = ptr[i];
+	}
+
+	for (int i = index + 1; i < size; i++)
+	{
+		newPtr[i - 1] = ptr[i];
+	}
+
+	delete[] ptr;
+
+	ptr = newPtr;
+	size--;
+}
+
+// Четвёртое
+bool FindWord(const std::wstring& proposal, const std::wstring& word)
+{
+	std::wstring currentWord = L"";
+	for (wchar_t i : proposal)
+	{
+		if (iswalnum(i))
+		{
+			currentWord += i;
+		}
+		else
+		{
+			if (!currentWord.empty())
+			{
+				if (currentWord == word)
+				{
+					return true;
+				}
+				currentWord = L"";
+			}
+		}
+	}
+	if (!currentWord.empty() && currentWord == word)
+	{
+		return true;
+	}
+	return false;
+}
+
+// Пятое
+bool FindWordIgnoreCase(const std::wstring& proposal, const std::wstring& word)
+{
+	std::wstring proposalLower = proposal;
+	std::wstring wordLower = word;
+
+	for (wchar_t& i : proposalLower)
+	{
+		i = towlower(i);
+	}
+	for (wchar_t& i : wordLower)
+	{
+		i = towlower(i);
+	}
+	return FindWord(proposalLower, wordLower);
+}
+
 /*
 // Практика строк
 // Задание 4 
@@ -269,6 +433,8 @@ int main()
 	std::cout << "3 - Практика массивов\n";
 	std::cout << "4 - Циклы\n";
 	std::cout << "5 - Условные конструкции\n";
+	std::cout << "6 - Динамические массивы\n";
+	std::cout << "7 - Строки\n";
 	std::cout << "Ввод: ";
 	std::cin >> choose;
 	if (choose == 1)
@@ -804,6 +970,112 @@ int main()
 			std::cout << "Ошибка!";
 		}
 
+	}
+	else if (choose == 6)
+	{
+		// Динамические массивы
+		system("cls");
+		int size = 5;
+		int* ptr = nullptr;
+		
+		allocateMemory(ptr, size);
+
+		fillArray(ptr, size);
+
+		std::cout << "Исходный массив: ";
+		printArray(ptr, size);
+
+		addElement(ptr, size, 50);
+
+		std::cout << "После добавления: ";
+		printArray(ptr, size);
+
+		insertElement(ptr, size, 25, 2);
+
+		std::cout << "После вставки: ";
+		printArray(ptr, size);
+
+		deleteElement(ptr, size, 1);
+
+		std::cout << "После удаления елемента: ";
+		printArray(ptr, size);
+
+		deleteArray(ptr, size);
+
+	}
+	else if (choose == 7)
+	{
+		// Строки
+		system("cls");
+		setlocale(LC_ALL, "ru-RU");
+		_setmode(_fileno(stdin), _O_U16TEXT);
+		_setmode(_fileno(stdout), _O_U16TEXT);
+
+		std::wstring proposal;
+		std::wcout << L"Введите предложение: ";
+		std::getline(std::wcin, proposal);
+
+		// Задание первое
+		std::wstring result;
+		bool NewWord = true;
+		for (wchar_t i : proposal)
+		{
+			if (iswalpha(i))
+			{
+				if (NewWord)
+				{
+					result += towupper(i);
+					NewWord = false;
+				}
+				else
+				{
+					result += towlower(i);
+				}
+			}
+			else
+			{
+				result += i;
+				NewWord = true;
+			}
+		}
+
+		// Задание второе
+		if (proposal.empty())
+		{
+			std::wcout << L"Строка пустая";
+			return 0;
+		}
+
+		// Задание третье
+		if (result.back() != '.')
+		{
+			result += '.';
+		}
+		std::wcout << L"Строка с изменениями: " << result;
+
+		std::wstring searchWord;
+		std::wcout << L"\nВведите слово для поиска: ";
+		std::wcin >> searchWord;
+
+		// Задание четвёртое
+		if (FindWord(result, searchWord))
+		{
+			std::wcout << L"Слово найдено (с учётом регистра).\n";
+		}
+		else
+		{
+			std::wcout << L"Слово не найдено (с учётом регистра).\n";
+		}
+
+		// Задание пятое
+		if (FindWordIgnoreCase(result, searchWord))
+		{
+			std::wcout << L"Слово найдено (без учёта регистра).\n";
+		}
+		else
+		{
+			std::wcout << L"Слово не найдено (без учёта регистра).\n";
+		}
 	}
 	else
 	{
